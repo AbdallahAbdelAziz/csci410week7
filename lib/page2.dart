@@ -2,28 +2,29 @@ import 'package:csci410week7/employee.dart';
 import 'package:flutter/material.dart';
 
 class Page2 extends StatelessWidget {
-  const Page2({Key? key}) : super(key: key);
+  const Page2({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final employee = ModalRoute.of(context)!.settings.arguments as Employee;
+    final Employee e = ModalRoute.of(context)!.settings.arguments as Employee;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Page 2'),
-        centerTitle: true,
+        title: const Text('Page 1'),
+        automaticallyImplyLeading: false,
       ),
       body: Center(child: Column(children: [
         const SizedBox(height: 10),
-        Text(employee.toString(), style: const TextStyle(color: Colors.lightGreen, fontSize: 24, fontWeight: FontWeight.bold)),
+        Container(color: Colors.black, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text("Hours: ${e.hours}", style: TextStyle(color: Colors.white)),
+          Text("Rate: \$${e.rate}", style: TextStyle(color: Colors.white)),
+          Text("Tax: ${e.tax * 100}%", style: TextStyle(color: Colors.white)),
+          Text("Net Salary:  \$${e.netSalary()}", style: TextStyle(color: Colors.white)),
+        ])),
         const SizedBox(height: 10),
-        ElevatedButton(onPressed: () {
-          Navigator.of(context).pop();
-        },
-            child: const Icon(Icons.navigate_before, size: 50)
-        )
-      ]),
-      ),
-      );
+        ElevatedButton(onPressed: () => Navigator.of(context).pop(),
+            child: const Icon(Icons.navigate_before, size: 50))
+      ])),
+    );
   }
 }
